@@ -4,7 +4,7 @@ export const projectUrl='https://ctelyszqiulavfsowged.supabase.co';
 // Publishable client key only. Access to private records is enforced by RLS.
 const publicKey=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||'sb_publishable_x4hmozbrJuv7kP6HnZNDAg_EVFF0nq9';
 export const databaseConfigured=!!publicKey;
-export const workspaceKeys=['nigma_ce_audit_workspace_v1','nigma_ce_indicators_v1','nigma_ce_daily_tasks','nigma_ce_review_checklists_v1','nigma_ce_almera_indicator_checklists','nigma_ce_evidence_v1','nigma_ce_project_reviews_v1'] as const;
+export const workspaceKeys=['nigma_ce_audit_workspace_v1','nigma_ce_indicators_v1','nigma_ce_daily_tasks','nigma_ce_review_checklists_v1','nigma_ce_almera_indicator_checklists','nigma_ce_evidence_v1','nigma_ce_project_reviews_v1','nigma_ce_executive_v1'] as const;
 type Session={access_token:string;refresh_token?:string;expires_at?:number;expires_in?:number;user:{id:string;email?:string}};
 type Snapshot={schemaVersion:1;savedAt:string;local:Record<string,unknown>;evidence:{centers:unknown;indicators:unknown;entries:unknown;projects?:unknown;certifications?:unknown;directory?:unknown}};
 type ProjectProgress={actual:number;planned:number;compliance:number};
@@ -180,5 +180,6 @@ export function importPrivateBackup(value:unknown):void{
  try{localStorage.setItem(workspaceKey,JSON.stringify(merged));localStorage.setItem(evidenceKey,JSON.stringify(payload.evidence));}catch(error){for(const [key,value]of[[workspaceKey,previousWorkspace],[evidenceKey,previousEvidence]]){if(value===null)localStorage.removeItem(key!);else localStorage.setItem(key!,value!);}throw error;}
  refreshPrivateEvidence();if(typeof window!=='undefined')window.dispatchEvent(new Event('ce-private-evidence-updated'));
 }
+
 
 
